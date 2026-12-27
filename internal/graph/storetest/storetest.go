@@ -166,6 +166,7 @@ func RunConformance(t *testing.T, factory Factory, semantics Semantics) {
 	t.Run("EdgeKindCounter", func(t *testing.T) { testEdgeKindCounter(t, factory) })
 	t.Run("CrossRepoEdgeAggregator", func(t *testing.T) { testCrossRepoEdgeAggregator(t, factory) })
 	t.Run("FilteredScopedOutline", func(t *testing.T) { RunFilteredScopedOutline(t, factory) })
+	t.Run("FilteredEdgeCounts", func(t *testing.T) { RunFilteredEdgeCounts(t, factory) })
 	t.Run("ScopedOutline", func(t *testing.T) { RunScopedOutline(t, factory) })
 	t.Run("FileImportAggregator", func(t *testing.T) { testFileImportAggregator(t, factory) })
 	t.Run("InDegreeForNodes", func(t *testing.T) { testInDegreeForNodes(t, factory) })

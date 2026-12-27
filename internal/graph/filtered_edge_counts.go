@@ -24,7 +24,7 @@ func (g *Graph) NodeDegreeCountsFiltered(ids []string, usageKinds []EdgeKind, fi
 	seen := make(map[string]bool, len(ids))
 	out := make([]NodeDegreeRow, 0, len(ids))
 	for _, id := range ids {
-		if seen[id] || g.GetNode(id) == nil {
+		if id == "" || seen[id] || g.GetNode(id) == nil {
 			continue
 		}
 		seen[id] = true
