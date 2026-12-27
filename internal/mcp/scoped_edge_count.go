@@ -8,7 +8,8 @@ const scopedEdgeCountBatch = 1024
 
 // countEdgesWithin counts the edges whose endpoints both lie in inScope, or
 // every edge when inScope is nil. A bound session reads only its own nodes'
-// outgoing adjacency, a batch at a time, instead of every edge in the store.
+// outgoing adjacency, a batch at a time, instead of every edge in the store. A
+// backend that applies the contract exclusions itself loads no edge at all.
 func countEdgesWithin(g graph.Reader, inScope map[string]bool) int {
 	if inScope == nil {
 		return g.EdgeCount()
@@ -17,6 +18,11 @@ func countEdgesWithin(g graph.Reader, inScope map[string]bool) int {
 	for id, in := range inScope {
 		if in {
 			ids = append(ids, id)
+		}
+	}
+	if wrapped, ok := g.(contractCoreWrapped); ok {
+		if total, counted := wrapped.contractCore().edgeCountWithin(ids); counted {
+			return total
 		}
 	}
 	total := 0

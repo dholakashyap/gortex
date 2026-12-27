@@ -358,9 +358,8 @@ func architectureHotspots(hotspots []analysis.HotspotEntry, inScope map[string]b
 // Uses NodeDegreeAggregator when the backend implements it (one
 // batched in/out count instead of 2N GetInEdges/GetOutEdges
 // round-trips on a disk backend — the per-node loop was the entire
-// wall-clock cost of this section on large repos). Both capability
-// probes miss on an overlay view, which takes the per-node walks over
-// the overlaid edge relation instead.
+// wall-clock cost of this section on large repos). The request's
+// contract filter offers it too, over the edges it lets through.
 func architectureEntryPoints(inScope map[string]bool, g graph.Reader, top int) []map[string]any {
 	type entryCandidate struct {
 		node   *graph.Node

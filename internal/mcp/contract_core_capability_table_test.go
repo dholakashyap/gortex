@@ -94,6 +94,7 @@ type contractCoreCapName struct {
 func contractCoreCapabilityTable() []contractCoreCapRow {
 	rows := []contractCoreCapRow{
 		// Kept by the wrapper itself.
+		{"NodeDegreeAggregator", capOf[graph.NodeDegreeAggregator], capWrapper, "in/out degrees over the filtered adjacency, counted by the selected backend where it can apply the exclusions"},
 		{"CallAncestorReader", capOf[graph.CallAncestorReader], capWrapper, "candidate-anchored calls/references closure through exact selected edge exclusions"},
 		{"Reader", capOf[graph.Reader], capWrapper, "adjacency filtered, node reads promoted"},
 		{"NodeGetter", capOf[graph.NodeGetter], capWrapper, "node reads promoted"},
@@ -155,7 +156,7 @@ func contractCoreCapabilityTable() []contractCoreCapRow {
 		{"local:GetInEdgesByNodeIDsContext", capOf[capInEdgesByNodeIDsContext], capDropped, capReasonEdges},
 		{"local:GetOutEdgesByNodeIDsContext", capOf[memoContextEdgeReader], capDropped, capReasonEdges},
 		{"local:ImpactSitesInRepoContext", capOf[impactSiteReader], capDropped, "only the base narrowing uses the physical recording-site projection"},
-		{"NodeDegreeAggregator", capOf[graph.NodeDegreeAggregator], capDropped, capReasonEdges + " (degrees count hidden endpoints; callers walk filtered edges)"},
+		{"FilteredEdgeCounter", capOf[graph.FilteredEdgeCounter], capDropped, "private adapter supplies this wrapper's exact exclusions; never exposed as raw filtered backend"},
 		{"NodeDegreeByKinds", capOf[graph.NodeDegreeByKinds], capDropped, capReasonEdges + " (degrees count hidden endpoints)"},
 		{"EdgeKindCounter", capOf[graph.EdgeKindCounter], capDropped, capReasonEdges + " (counts include hidden kinds, endpoints and spring.Bean calls)"},
 		{"InEdgeCounter", capOf[graph.InEdgeCounter], capWrapper, "requested kind counts recomputed through filtered kind iterators"},
